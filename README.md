@@ -47,10 +47,15 @@ lamplight --off
 
 ## Install
 
-The RPM comes from the private repository `silverblue-rpms`, which builds it from a pinned commit of this one.
+The RPM comes from the private repository `silverblue-rpms`, which builds it from a pinned commit of this one. In that
+repository:
 
 ```bash
-rpm-ostree install lamplight
+./build.sh lamplight
+```
+
+```bash
+rpm-ostree install ./out/lamplight-*.rpm
 ```
 
 After the restart, the toggle needs its extension:
