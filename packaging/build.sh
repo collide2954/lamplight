@@ -20,12 +20,15 @@ mkdir "$work/in" "$work/top" "$work/rpm"
 git archive --prefix="lamplight-$version/" --output="$work/in/lamplight-$version.tar" HEAD
 cp "$here/lamplight.spec" "$work/in/"
 
-# The container has no network, no capabilities and no view of the home folder.
+# The container has no network, no capabilities and no view of the home folder. The time and the
+# host of the build come from the commit, so two builds of one commit give the same bytes.
 echo "==> Building Lamplight $version"
 podman run --rm --init --network=none --cap-drop=all --security-opt=no-new-privileges \
   --volume "$work/in:/in:ro,Z" --volume "$work/top:/top:Z" --volume "$work/rpm:/rpm:Z" \
   --env SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" \
   "$image" rpmbuild -bb --define "lamplight_version $version" \
+  --define "use_source_date_epoch_as_buildtime 1" --define "clamp_mtime_to_source_date_epoch 1" \
+  --define "source_date_epoch_from_changelog 0" --define "_buildhost localhost" \
   --define "_sourcedir /in" --define "_topdir /top" --define "_rpmdir /rpm" \
   /in/lamplight.spec >"$work/build.log" 2>&1 ||
   { tail -n 40 "$work/build.log"; cp "$work/build.log" /var/tmp/lamplight-build.log
