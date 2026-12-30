@@ -31,7 +31,7 @@ podman run --rm --init --network=none --cap-drop=all --security-opt=no-new-privi
   { tail -n 40 "$work/build.log"; cp "$work/build.log" /var/tmp/lamplight-build.log
     die "the build failed. The log is /var/tmp/lamplight-build.log"; }
 
-rpm=$(cd "$work/rpm/x86_64" && echo lamplight-*.rpm)
+rpm=$(cd "$work/rpm/x86_64" && echo "lamplight-$version-"*.rpm)
 [ -f "$work/rpm/x86_64/$rpm" ] || die "expected one RPM and got: $rpm"
 mkdir -p "$here/out"
 rm -f "$here/out"/lamplight-*.rpm
