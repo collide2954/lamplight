@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<schemalist gettext-domain="lamplight">
+  <enum id="io.github.collide2954.Lamplight.Prevent">
+    <value nick="idle-and-suspend" value="0"/>
+    <value nick="suspend" value="1"/>
+  </enum>
+  <enum id="io.github.collide2954.Lamplight.Ending">
+    <value nick="manual" value="0"/>
+    <value nick="length" value="1"/>
+    <value nick="time" value="2"/>
+    <value nick="program" value="3"/>
+  </enum>
+  <schema id="io.github.collide2954.Lamplight" path="/io/github/collide2954/Lamplight/">
+    <key name="prevent" enum="io.github.collide2954.Lamplight.Prevent">
+      <default>'idle-and-suspend'</default>
+      <summary>What a block prevents</summary>
+      <description>idle-and-suspend keeps the screen on and the computer running. suspend lets the screen blank and lock.</description>
+    </key>
+    <key name="lid-closed" type="b">
+      <default>false</default>
+      <summary>Stay awake with the lid closed</summary>
+      <description>Holds the handle-lid-switch lock of logind during a block.</description>
+    </key>
+    <key name="ending" enum="io.github.collide2954.Lamplight.Ending">
+      <default>'length'</default>
+      <summary>How a block ends</summary>
+    </key>
+    <key name="length" type="u">
+      <range min="1" max="1440"/>
+      <default>60</default>
+      <summary>Length of a block in minutes</summary>
+    </key>
+    <key name="length-custom" type="b">
+      <default>false</default>
+      <summary>The length is a custom number of minutes</summary>
+    </key>
+    <key name="end-hour" type="i">
+      <range min="0" max="23"/>
+      <default>18</default>
+      <summary>Hour at which a block ends</summary>
+    </key>
+    <key name="end-minute" type="i">
+      <range min="0" max="59"/>
+      <default>0</default>
+      <summary>Minute at which a block ends</summary>
+    </key>
+    <key name="end-on-battery" type="b">
+      <default>false</default>
+      <summary>End a block when the charger is unplugged</summary>
+    </key>
+  </schema>
+</schemalist>

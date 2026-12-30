@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<component type="desktop-application">
+  <id>io.github.collide2954.Lamplight</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Lamplight</name>
+  <summary>Keep the computer awake</summary>
+  <description>
+    <p>
+      Lamplight stops GNOME from blanking the screen and suspending the computer for as long as you choose.
+      A block can end by hand, after a time, at a clock time, or when a program exits, and it can also end
+      when the charger is unplugged.
+    </p>
+    <p>
+      A toggle in Quick Settings starts and ends a block without the window. Lamplight is written in COBOL.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.collide2954.Lamplight.desktop</launchable>
+  <developer id="io.github.collide2954">
+    <name>Brett Gilio</name>
+  </developer>
+  <url type="homepage">https://github.com/collide2954/lamplight</url>
+  <url type="vcs-browser">https://github.com/collide2954/lamplight</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/collide2954/lamplight/main/data/screenshots/window-light.png</image>
+      <caption>Keep Awake on, ending after an hour</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/collide2954/lamplight/main/data/screenshots/window-dark.png</image>
+      <caption>The same window in the dark style</caption>
+    </screenshot>
+  </screenshots>
+  <provides>
+    <binary>lamplight</binary>
+    <dbus type="user">io.github.collide2954.Lamplight</dbus>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <branding>
+    <color type="primary" scheme_preference="light">#f6d78b</color>
+    <color type="primary" scheme_preference="dark">#5e4a1d</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="2026.12.30" date="2026-12-30">
+      <description>
+        <p>The first release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

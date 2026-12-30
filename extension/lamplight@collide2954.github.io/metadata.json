@@ -1,0 +1,7 @@
+{
+  "uuid": "lamplight@collide2954.github.io",
+  "name": "Lamplight",
+  "description": "A Keep Awake toggle in Quick Settings for the Lamplight app.",
+  "shell-version": ["51"],
+  "url": "https://github.com/collide2954/lamplight"
+}

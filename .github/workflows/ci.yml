@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container:
+      image: registry.fedoraproject.org/fedora@sha256:4de6843a213aa8533d273f1de00ab7e71bec7d33c6481b810d63fc07efd3ca83
+    steps:
+      - name: Install the tools
+        run: >
+          dnf --setopt=install_weak_deps=False install -y
+          appstream dbus-daemon desktop-file-utils gcc git-core glib2-devel gnucobol
+          gtk4-devel libadwaita-devel meson ninja-build nodejs-npm python3-dbusmock
+          python3-gobject weston
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build
+        run: meson setup build && ninja -C build
+      - name: Test
+        run: meson test -C build --print-errorlogs
+      - name: Lint the extension
+        run: npm ci --prefix tools/eslint --no-audit --no-fund && tools/eslint/node_modules/.bin/eslint extension

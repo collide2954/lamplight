@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "description": "The lint of the GNOME Shell extension. Run: npm ci --prefix tools/eslint && npx --prefix tools/eslint eslint extension",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1"
+  }
+}

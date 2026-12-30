@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=io.github.collide2954.Lamplight
+Exec=@bindir@/lamplight --gapplication-service

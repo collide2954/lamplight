@@ -1,0 +1,4 @@
+/build/
+/packaging/out/
+/.vale/
+node_modules/

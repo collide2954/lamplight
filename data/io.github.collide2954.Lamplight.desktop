@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Lamplight
+Comment=Keep the computer awake
+Exec=lamplight
+Icon=io.github.collide2954.Lamplight
+Terminal=false
+Type=Application
+Categories=GTK;GNOME;Utility;
+Keywords=caffeine;inhibit;sleep;suspend;awake;screen;blank;lock;idle;
+StartupNotify=true
+DBusActivatable=true

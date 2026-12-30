@@ -1,0 +1,2 @@
+      *> Written by Meson from the version in meson.build.
+       78  lp-version VALUE "@VERSION@".
